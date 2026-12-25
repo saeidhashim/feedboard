@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Feedboard · Private viewer</title><link rel="stylesheet" href="feedboard.css"><script defer src="peerjs.min.js"></script><script defer src="feedboard.js"></script></head><body>
+<main><header><span class="brand"><span aria-hidden="true">◈</span> Feedboard</span><span class="edition">PRIVATE VIEWER</span></header>
+<section class="panel" id="pair"><div class="bar"><span>NEW PHONE / BROWSER</span><span class="pill">Not paired</span></div><h1>View Camera</h1>
+<p>Enter the code from your Honor. Only approve if both devices show the same check code.</p>
+<form id="join"><label for="station-code">One-time code on the Honor</label><input id="station-code" maxlength="14" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="5H7K3 9MN4T" required><button id="request">Request access</button></form>
+<div id="compare" class="readout" hidden><span>CHECK CODE ON BOTH PHONES</span><strong id="phrase"></strong><p>Compare this with the Honor screen. If they match, confirm here and approve on the Honor.</p><button type="button" id="matching">The codes match</button><button type="button" class="link" id="cancel-pair">Cancel pairing</button></div>
+</section>
+<section class="panel" id="saved" hidden><div class="bar"><span>NEW PHONE / BROWSER</span><span class="pill on">Paired</span></div><h1>Honor camera</h1><p>You're already paired in this browser. The camera must be armed on the Honor.</p>
+<figure id="feed" hidden><span class="badge">LIVE</span><img id="frame" alt="Live image from your paired Honor camera"><figcaption>Video only. No audio or recording.</figcaption></figure>
+<button id="watch" type="button">Open live view</button><button class="secondary" id="close" type="button" hidden>Close viewer</button><button id="forget" class="link" type="button">Forget this camera</button>
+</section>
+<div id="status" role="status" aria-live="polite"></div>
+<section class="panel install"><div class="bar"><span>OLD PHONE / ANDROID</span></div><h2>Set up the Honor</h2><p>Install only on the phone that will be the camera. Open Feedboard, allow camera and notifications, then open the station and show the code.</p><a id="download" href="Feedboard.apk" download>Download Android app</a><p class="small">Android may ask you to allow installation from this browser. No install is needed on the viewing phone.</p></section>
+<footer>Test with the Honor locked and this browser on mobile data before traveling. The free connection service used by Flashcard Games may not connect on all networks.</footer></main></body></html>
