@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feedboard · Private viewer</title><link rel="stylesheet" href="feedboard.css"></head><body><main>
+<header><div class="brand"><span>◈</span>Feedboard</div><div class="edition">PRIVATE VIEWER</div></header>
+
+<section class="panel" id="pair">
+<div class="bar"><span>NEW PHONE / BROWSER</span><span class="pill">Not paired</span></div>
+<h1>View Camera</h1>
+<p>Enter the code from your Honor. Only approve if both devices show the same check code.</p>
+<form id="join"><label for="station-code">One-time code on the Honor</label><input id="station-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCDE FGHJK"><button id="request">Request access</button></form>
+</section>
+
+<section class="panel" id="compare" hidden>
+<div class="bar"><span>CHECK CODE ON BOTH PHONES</span><span class="pill">Compare</span></div>
+<div class="readout"><span>Both phones must show</span><strong id="phrase">----</strong><p>Compare this with the Honor screen. If they match, confirm here and approve on the Honor.</p></div>
+<button id="matching">The codes match</button>
+<button id="cancel-pair" class="secondary">Cancel pairing</button>
+</section>
+
+<section class="panel" id="saved" hidden>
+<div class="bar"><span>NEW PHONE / BROWSER</span><span class="pill on">Paired</span></div>
+<h2>Honor camera</h2>
+<p id="savedline">You're already paired in this browser. The camera must be watching on the Honor.</p>
+</section>
+
+<nav class="tabs" id="tabs" hidden><button data-tab="live" class="on">Live</button><button data-tab="today">Today</button><button data-tab="settings">Settings</button></nav>
+
+<section class="pane" id="pane-live" hidden>
+<figure hidden><img id="frame" alt="Door camera"><span class="badge" id="livebadge" hidden>LIVE</span><figcaption id="figcap">Video only. No audio or recording.</figcaption></figure>
+<button id="watch">Open live view</button>
+<button id="close" class="secondary" hidden>Close viewer</button>
+</section>
+
+<section class="pane" id="pane-today" hidden>
+<h2 id="todaycount">No openings yet</h2>
+<p class="small" id="todaysub">Today's door events from the Honor.</p>
+<div id="events"></div>
+</section>
+
+<section class="pane" id="pane-settings" hidden>
+<div class="rows">
+<div class="r"><span>Watch window</span><b id="s-window">1:00 – 3:00 pm</b></div>
+<div class="r"><span>Days</span><b>Every day</b></div>
+<div class="r"><span>Alert</span><b id="s-alert">WhatsApp</b></div>
+<div class="r"><span>Alerts today</span><b id="s-count">0</b></div>
+<div class="r"><span>Last motion</span><b id="s-last">—</b></div>
+<div class="r"><span>Last alert</span><b id="s-state">—</b></div>
+</div>
+<button id="forget" class="secondary">Forget this camera</button>
+<p class="small">Changing the window, the zone and the alert number happens on the Honor, in the Feedboard app.</p>
+</section>
+
+<div id="status" role="status"></div>
+
+<section class="panel install" id="install">
+<div class="bar"><span>OLD PHONE / ANDROID</span><span class="pill">Set up the Honor</span></div>
+<h2>Set up the Honor</h2>
+<p>Install only on the phone that will be the camera. Open Feedboard, allow camera and notifications, then set the door zone and start watching.</p>
+<a id="download" href="Feedboard.apk" download>Download Android app</a>
+<p class="small">Android may ask you to allow installation from this browser. No install is needed on the viewing phone.</p>
+</section>
+
+<footer>Test with the Honor locked and this browser on mobile data before relying on it. The free connection service used by Flashcard Games may not connect on all networks.</footer>
+</main><script src="peerjs.min.js"></script><script src="feedboard.js"></script></body></html>
