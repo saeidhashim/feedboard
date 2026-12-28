@@ -64,7 +64,7 @@ async function completePair(t){if(active!==t||!t.matched||!t.grant||t.phase!=='c
 $('matching').addEventListener('click',()=>{const t=active;if(t?.phase==='compare'){t.matched=true;$('matching').disabled=true;if(t.grant)completePair(t);else status('Now approve the matching code on the Honor.');}});
 $('cancel-pair').addEventListener('click',()=>finish('Pairing canceled. Deny any prompt still shown on the Honor.'));
 function connect(id,pair){if(active)return;if(!window.Peer||!window.RTCPeerConnection||!self.crypto?.subtle){status('Open this HTTPS page in a current browser.');return;}const peer=new Peer({config:ice});const t={peer,pair,phase:'init'};active=t;draw();status('Connecting…');
- const unavailable=pair?'Could not reach that code. Open the station, show a fresh code, and check both connections.':'Could not reach the Honor. Check that it is online and watching. Some networks block direct connections.';
+ const unavailable=pair?'Could not reach that code. Open the station, show a fresh code, and check both connections.':'Could not reach the Honor. Check that it is online and watching. If you reinstalled the app, tap Pair again. Some networks block direct connections.';
  timer(t,19000,unavailable);
  peer.on('open',()=>{if(active!==t)return;const c=peer.connect(id,{label:'feedboard-v1',serialization:'raw',reliable:true});t.connection=c;c.on('data',x=>data(t,x));c.on('error',()=>{if(active===t)finish(unavailable);});c.on('close',()=>{if(active===t&&t.phase!=='save'&&!t.grant)finish(t.phase==='authorized'?'Feed disconnected. Reopen the viewer when the Honor is ready.':unavailable);});});
  peer.on('error',()=>{if(active===t)finish(unavailable);});peer.on('disconnected',()=>{if(active===t&&t.phase!=='authorized')finish(unavailable);});}
@@ -72,6 +72,7 @@ $('join').addEventListener('submit',e=>{e.preventDefault();const code=$('station
 $('watch').addEventListener('click',()=>{if(value)connect(value.station,false);});
 $('close').addEventListener('click',()=>finish('Viewer closed.'));
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+$('repair').addEventListener('click',async()=>{try{await del();}catch(e){}value=null;finish('Enter a fresh code from the Honor.');});
 $('forget').addEventListener('click',async()=>{if(!confirmed){confirmed=true;status('To confirm, tap Forget this camera again. To revoke it, also remove the browser on the Honor.');return;}try{await del();value=null;finish('Forgot this camera in this browser. To pair again, remove the old browser on the Honor.');}catch{status('Could not clear saved access. Clear the browser’s site data or revoke access on the Honor.');}confirmed=false;});
 window.addEventListener('pagehide',()=>finish());
 get().then(v=>{value=v||null;draw();}).catch(()=>{draw();status('Browser storage is unavailable. Use a normal, non-private tab.');$('request').disabled=true;});
